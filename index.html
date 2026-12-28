@@ -1,12 +1,130 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="为了算清 0.1 + 0.2，我们成立了 20 个部门。一个完全本地运行的算术审批大厅。">
+<meta name="theme-color" content="#dedbcf">
+<link rel="icon" href="data:,">
 <title>屎山计算器 · 算术审批大厅</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#dedbcf;color:#202d36;font:16px system-ui;padding:5vw 3vw}main{max-width:760px;margin:auto;background:#fffdf2;border:1px solid;padding:5%;box-shadow:7px 7px #24323b}header,footer{display:flex;justify-content:space-between;font:bold 12px monospace;letter-spacing:1px}h1{color:#a63424;text-align:center;letter-spacing:.12em;font-size:clamp(24px,6vw,44px);border-bottom:5px double;padding-bottom:22px}form{display:grid;grid-template-columns:1fr 64px 1fr;gap:10px}input,select,button{min-width:0;padding:14px 6px;text-align:center;background:transparent;border:1px solid;font:bold 20px monospace;color:inherit}button{cursor:pointer;grid-column:1/-1;color:white;background:#24323b;font-size:16px}button:hover{background:#a63424}article{margin:22px 0;padding:20px;border:2px dashed #999;position:relative}output{font:bold 32px monospace;display:block;overflow-wrap:anywhere;padding-top:22px}b{position:absolute;right:12px;top:6px;color:#b43827;border:3px double;padding:4px;transform:rotate(-9deg)}summary{cursor:pointer}ol{columns:2;font-size:14px;line-height:2}footer{border-top:1px solid;margin-top:26px;padding-top:14px;flex-wrap:wrap;gap:8px}
+:root{
+  --desk:oklch(0.86 0.014 90);--paper:oklch(0.985 0.012 90);--ink:oklch(0.28 0.025 220);
+  --muted:oklch(0.43 0.02 90);--line:oklch(0.72 0.018 90);--red:oklch(0.49 0.15 30);
+  --red-dark:oklch(0.41 0.13 30);--button:oklch(0.31 0.035 220);--focus:oklch(0.55 0.16 230);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--desk);color:var(--ink);font:16px/1.65 "Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;padding:16px}
+button,input,select{font:inherit}
+button,summary,select{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.5}
+main{width:min(100%,880px);margin:auto;background:var(--paper);border:1px solid var(--ink);padding:clamp(20px,5vw,48px);box-shadow:8px 8px var(--button)}
+.masthead,.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:700 12px/1.5 ui-monospace,"Cascadia Mono",monospace;letter-spacing:.08em}
+h1{margin:28px 0 32px;color:var(--red);text-align:center;letter-spacing:.12em;font:800 clamp(28px,6vw,48px)/1.25 "Noto Serif SC","Songti SC","STSong",serif;border-bottom:5px double;padding-bottom:24px}
+.form-grid{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);gap:12px;align-items:end}
+.field{display:grid;gap:6px;min-width:0}
+.field label{font-size:13px;font-weight:700;color:var(--muted)}
+input,select{width:100%;min-width:0;min-height:52px;padding:12px 8px;text-align:center;background:transparent;border:1px solid var(--ink);border-radius:0;color:var(--ink);font:700 clamp(17px,2.5vw,21px)/1.2 ui-monospace,"Cascadia Mono",monospace}
+input::selection{background:oklch(0.85 0.06 30)}
+.primary,.secondary,.history-entry{min-height:48px;border-radius:0;transition:background-color 160ms ease-out,color 160ms ease-out,transform 160ms ease-out}
+.primary{grid-column:1/-1;margin-top:8px;border:1px solid var(--button);background:var(--button);color:var(--paper);font-weight:800;letter-spacing:.06em}
+.primary:hover{background:var(--red);border-color:var(--red)}
+.primary:active,.secondary:active,.history-entry:active{transform:translateY(1px)}
+.result-sheet{position:relative;margin:28px 0 20px;padding:24px 20px 20px;border:2px dashed var(--line)}
+.result-label{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--muted)}
+output{display:block;min-height:58px;padding-top:16px;overflow-wrap:anywhere;font:800 clamp(28px,6vw,42px)/1.35 ui-monospace,"Cascadia Mono",monospace}
+output:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+#stamp{position:absolute;right:12px;top:8px;padding:5px 8px;border:3px double var(--red);color:var(--red);font-size:14px;transform:rotate(-7deg)}
+#stamp[data-state="rejected"]{transform:rotate(5deg)}
+#elapsed{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.secondary{flex:1 1 160px;padding:10px 14px;border:1px solid var(--button);background:transparent;color:var(--button);font-weight:750}
+.secondary:hover:not(:disabled){background:var(--button);color:var(--paper)}
+#status{min-height:26px;margin:12px 0 0;font-size:14px;color:var(--muted)}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+summary{min-height:44px;font-weight:800;color:var(--red-dark)}
+#trail{columns:2;padding-left:24px;font-size:14px;line-height:1.9}
+#trail li{break-inside:avoid}
+#history-list{list-style:none;margin:0;padding:0}
+#history-list li{border-bottom:1px solid var(--line)}
+.history-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;padding:12px 4px;border:0;background:transparent;color:var(--ink);text-align:left}
+.history-entry:hover{background:oklch(0.93 0.025 90)}
+.history-entry strong{color:var(--red-dark);overflow-wrap:anywhere;text-align:right}
+.history-expression{overflow-wrap:anywhere;font-family:ui-monospace,"Cascadia Mono",monospace}
+#history-empty,.history-hint{color:var(--muted);font-size:14px}
+.history-hint{margin:8px 0 0}
+.footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:var(--muted)}
+.clipboard-helper{position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0}
+@media (max-width:520px){
+  body{padding:12px 12px 24px}
+  main{box-shadow:5px 5px var(--button)}
+  h1{margin-top:24px}
+  .form-grid{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:8px}
+  input,select{padding-inline:4px}
+  #stamp{position:static;display:inline-block;margin-top:12px;transform:rotate(-3deg)}
+  #trail{columns:1}
+  .history-entry{grid-template-columns:1fr;gap:4px}
+  .history-entry strong{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
 </style>
-<main><header><span>算术审批大厅</span><span>SS-01 / 2026</span></header><h1>屎山计算器</h1>
-<form><input aria-label="左操作数" value="0.1" required maxlength="80"><select aria-label="运算符"><option>+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select><input aria-label="右操作数" value="0.2" required maxlength="80"><button>提交审批 →</button></form>
-<article>批复结果<b></b><output aria-live="polite"></output></article><details><summary>查阅审批轨迹</summary><ol></ol></details>
-<footer><span>仅本地办理 · 不联网</span><span>除法保留至多 12 位小数</span></footer></main>
+</head>
+<body>
+<main>
+  <header class="masthead"><span>算术审批大厅</span><span>SS-02 / 2026 · v1.1.0</span></header>
+  <h1>屎山计算器</h1>
+
+  <form id="calculator-form" class="form-grid">
+    <div class="field">
+      <label for="left-operand">左操作数</label>
+      <input id="left-operand" name="left" value="0.1" required maxlength="80" inputmode="decimal" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label for="operator">运算符</label>
+      <select id="operator" name="operator" aria-label="运算符">
+        <option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="right-operand">右操作数</label>
+      <input id="right-operand" name="right" value="0.2" required maxlength="80" inputmode="decimal" autocomplete="off" spellcheck="false">
+    </div>
+    <button class="primary" type="submit">提交审批 →</button>
+  </form>
+
+  <article class="result-sheet" aria-label="批复结果">
+    <span class="result-label">批复结果</span>
+    <b id="stamp" data-state="approved"></b>
+    <output id="result" tabindex="-1" aria-live="polite"></output>
+    <p id="elapsed"></p>
+  </article>
+
+  <div class="actions">
+    <button id="copy-result" class="secondary" type="button" disabled>复制批复</button>
+  </div>
+  <p id="status" role="status">正在呈递材料……</p>
+
+  <details>
+    <summary>查阅审批轨迹</summary>
+    <ol id="trail"></ol>
+  </details>
+
+  <details id="history-panel">
+    <summary>最近批复档案（<span id="history-count">0</span>）</summary>
+    <p id="history-empty">暂无历史档案。完成一次审批后会自动留档。</p>
+    <ol id="history-list"></ol>
+    <p class="history-hint">最多保留 8 条，仅存放在当前浏览器；点击任意档案可重新办理。</p>
+    <div class="actions">
+      <button id="clear-history" class="secondary" type="button" disabled>销毁历史档案</button>
+    </div>
+  </details>
+
+  <footer class="footer"><span>仅本地办理 · 不联网</span><span>Enter / Ctrl+Enter 提交 · 除法至多 12 位小数</span></footer>
+</main>
 <script>
 // 严禁手改。请先手改生成器。
 function 查表(a,b,c){
@@ -866,16 +984,182 @@ function 上班(左,符,右){
 if(typeof module!=='undefined') module.exports=上班;
 
 
-</script><script>
-const 找=x=>document.querySelector(x);
-找('form').onsubmit=e=>{
- e.preventDefault();找('ol').replaceChildren();
- try{
- const 单=上班(...Array.from(e.target.elements).slice(0,3).map(x=>x.value.trim()));
- 找('output').textContent=单.结果;
- 找('b').textContent='已盖 '+单.章.length+' 章';
- 单.章.forEach(x=>{let li=document.createElement('li');li.textContent=x;找('ol').append(li)});
- }catch(err){找('b').textContent='退件';找('output').textContent=err.message}
-};
-找('form').requestSubmit();
-</script></html>
+</script>
+<script>
+(() => {
+  "use strict";
+
+  const 找 = (selector) => document.querySelector(selector);
+  const form = 找("#calculator-form");
+  const 左 = 找("#left-operand");
+  const 符 = 找("#operator");
+  const 右 = 找("#right-operand");
+  const 结果 = 找("#result");
+  const 印章 = 找("#stamp");
+  const 耗时 = 找("#elapsed");
+  const 轨迹 = 找("#trail");
+  const 复制 = 找("#copy-result");
+  const 状态 = 找("#status");
+  const 历史清单 = 找("#history-list");
+  const 历史数量 = 找("#history-count");
+  const 空档案 = 找("#history-empty");
+  const 清空 = 找("#clear-history");
+  const 档案室钥匙 = "shishan-calc:history:v1";
+  const 最多留档 = 8;
+  const 显示符号 = { "+": "+", "-": "−", "*": "×", "/": "÷" };
+  let 最近批复 = null;
+  let 历史 = 调档();
+
+  function 调档() {
+    try {
+      const 档案 = JSON.parse(localStorage.getItem(档案室钥匙) || "[]");
+      if (!Array.isArray(档案)) return [];
+      return 档案.filter((单) =>
+        单 && typeof 单.左 === "string" && typeof 单.右 === "string" &&
+        Object.hasOwn(显示符号, 单.符) && typeof 单.结果 === "string"
+      ).slice(0, 最多留档);
+    } catch {
+      return [];
+    }
+  }
+
+  function 归档() {
+    try {
+      localStorage.setItem(档案室钥匙, JSON.stringify(历史));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function 算式(单) {
+    return `${单.左} ${显示符号[单.符]} ${单.右}`;
+  }
+
+  function 画历史() {
+    历史清单.replaceChildren();
+    历史数量.textContent = String(历史.length);
+    空档案.hidden = 历史.length > 0;
+    清空.disabled = 历史.length === 0;
+
+    历史.forEach((单) => {
+      const 项 = document.createElement("li");
+      const 按钮 = document.createElement("button");
+      按钮.type = "button";
+      按钮.className = "history-entry";
+      按钮.setAttribute("aria-label", `重新调取 ${算式(单)}，结果 ${单.结果}`);
+
+      const 旧算式 = document.createElement("span");
+      旧算式.className = "history-expression";
+      旧算式.textContent = 算式(单);
+      const 旧结果 = document.createElement("strong");
+      旧结果.textContent = 单.结果;
+      按钮.append(旧算式, 旧结果);
+      按钮.addEventListener("click", () => {
+        左.value = 单.左;
+        符.value = 单.符;
+        右.value = 单.右;
+        form.requestSubmit();
+        结果.focus();
+      });
+      项.append(按钮);
+      历史清单.append(项);
+    });
+  }
+
+  function 画轨迹(章) {
+    轨迹.replaceChildren();
+    章.forEach((部门, 序号) => {
+      const 项 = document.createElement("li");
+      项.textContent = `${String(序号 + 1).padStart(2, "0")} · ${部门}`;
+      轨迹.append(项);
+    });
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const 开始 = performance.now();
+    try {
+      const 单 = 上班(左.value.trim(), 符.value, 右.value.trim());
+      最近批复 = 单;
+      结果.textContent = 单.结果;
+      印章.textContent = `已盖 ${单.章.length} 章`;
+      印章.dataset.state = "approved";
+      耗时.textContent = `本次审批耗时 ${Math.max(1, Math.round(performance.now() - 开始))} 毫秒`;
+      复制.disabled = false;
+      状态.textContent = "批复已下达，可复制归档。";
+      画轨迹(单.章);
+
+      const 新档案 = { 左: 单.左, 右: 单.右, 符: 单.符, 结果: 单.结果 };
+      if (!历史[0] || 算式(历史[0]) !== 算式(新档案) || 历史[0].结果 !== 单.结果) {
+        历史 = [新档案, ...历史].slice(0, 最多留档);
+        if (!归档()) 状态.textContent = "批复已下达；浏览器拒绝存档，但计算结果不受影响。";
+      }
+      画历史();
+    } catch (error) {
+      最近批复 = null;
+      结果.textContent = error instanceof Error ? error.message : "材料异常，已退件";
+      印章.textContent = "退件";
+      印章.dataset.state = "rejected";
+      耗时.textContent = "本次未形成有效批复";
+      复制.disabled = true;
+      状态.textContent = "请检查两处数字和运算符后重新提交。";
+      画轨迹([]);
+    }
+  });
+
+  async function 复制文本(文字) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(文字);
+        return;
+      } catch { /* 权限被拒绝时继续使用本地复制方案。 */ }
+    }
+    const 临时稿 = document.createElement("textarea");
+    临时稿.value = 文字;
+    临时稿.setAttribute("readonly", "");
+    临时稿.className = "clipboard-helper";
+    document.body.append(临时稿);
+    临时稿.select();
+    const 成功 = document.execCommand("copy");
+    临时稿.remove();
+    if (!成功) throw new Error("复制失败");
+  }
+
+  复制.addEventListener("click", async () => {
+    if (!最近批复) return;
+    复制.disabled = true;
+    try {
+      await 复制文本(`${算式(最近批复)} = ${最近批复.结果}\n—— 屎山计算器，已盖 ${最近批复.章.length} 章`);
+      状态.textContent = "批复已复制到剪贴板。";
+      复制.textContent = "已复制";
+    } catch {
+      状态.textContent = "浏览器不允许自动复制，请选中结果后手动复制。";
+      复制.textContent = "复制失败";
+    } finally {
+      复制.disabled = false;
+      window.setTimeout(() => { 复制.textContent = "复制批复"; }, 1600);
+    }
+  });
+
+  清空.addEventListener("click", () => {
+    历史 = [];
+    try { localStorage.removeItem(档案室钥匙); } catch { /* 无法访问本地档案室也不影响计算。 */ }
+    画历史();
+    状态.textContent = "历史档案已销毁，仅清空此浏览器中的记录。";
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  画历史();
+  form.requestSubmit();
+})();
+
+</script>
+</body>
+</html>
