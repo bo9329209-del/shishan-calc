@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>屎山计算器 · 算术审批大厅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dedbcf;color:#202d36;font:16px system-ui;padding:5vw 3vw}main{max-width:760px;margin:auto;background:#fffdf2;border:1px solid;padding:5%;box-shadow:7px 7px #24323b}header,footer{display:flex;justify-content:space-between;font:bold 12px monospace;letter-spacing:1px}h1{color:#a63424;text-align:center;letter-spacing:.12em;font-size:clamp(24px,6vw,44px);border-bottom:5px double;padding-bottom:22px}form{display:grid;grid-template-columns:1fr 64px 1fr;gap:10px}input,select,button{min-width:0;padding:14px 6px;text-align:center;background:transparent;border:1px solid;font:bold 20px monospace;color:inherit}button{cursor:pointer;grid-column:1/-1;color:white;background:#24323b;font-size:16px}button:hover{background:#a63424}article{margin:22px 0;padding:20px;border:2px dashed #999;position:relative}output{font:bold 32px monospace;display:block;overflow-wrap:anywhere;padding-top:22px}b{position:absolute;right:12px;top:6px;color:#b43827;border:3px double;padding:4px;transform:rotate(-9deg)}summary{cursor:pointer}ol{columns:2;font-size:14px;line-height:2}footer{border-top:1px solid;margin-top:26px;padding-top:14px;flex-wrap:wrap;gap:8px}
+</style>
+<main><header><span>算术审批大厅</span><span>SS-01 / 2026</span></header><h1>屎山计算器</h1>
+<form><input aria-label="左操作数" value="0.1" required maxlength="80"><select aria-label="运算符"><option>+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select><input aria-label="右操作数" value="0.2" required maxlength="80"><button>提交审批 →</button></form>
+<article>批复结果<b></b><output aria-live="polite"></output></article><details><summary>查阅审批轨迹</summary><ol></ol></details>
+<footer><span>仅本地办理 · 不联网</span><span>除法保留至多 12 位小数</span></footer></main>
+<script>
+/*插队*/
+</script><script>
+const 找=x=>document.querySelector(x);
+找('form').onsubmit=e=>{
+ e.preventDefault();找('ol').replaceChildren();
+ try{
+ const 单=上班(...Array.from(e.target.elements).slice(0,3).map(x=>x.value.trim()));
+ 找('output').textContent=单.结果;
+ 找('b').textContent='已盖 '+单.章.length+' 章';
+ 单.章.forEach(x=>{let li=document.createElement('li');li.textContent=x;找('ol').append(li)});
+ }catch(err){找('b').textContent='退件';找('output').textContent=err.message}
+};
+找('form').requestSubmit();
+</script></html>

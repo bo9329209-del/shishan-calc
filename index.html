@@ -1,0 +1,881 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>屎山计算器 · 算术审批大厅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dedbcf;color:#202d36;font:16px system-ui;padding:5vw 3vw}main{max-width:760px;margin:auto;background:#fffdf2;border:1px solid;padding:5%;box-shadow:7px 7px #24323b}header,footer{display:flex;justify-content:space-between;font:bold 12px monospace;letter-spacing:1px}h1{color:#a63424;text-align:center;letter-spacing:.12em;font-size:clamp(24px,6vw,44px);border-bottom:5px double;padding-bottom:22px}form{display:grid;grid-template-columns:1fr 64px 1fr;gap:10px}input,select,button{min-width:0;padding:14px 6px;text-align:center;background:transparent;border:1px solid;font:bold 20px monospace;color:inherit}button{cursor:pointer;grid-column:1/-1;color:white;background:#24323b;font-size:16px}button:hover{background:#a63424}article{margin:22px 0;padding:20px;border:2px dashed #999;position:relative}output{font:bold 32px monospace;display:block;overflow-wrap:anywhere;padding-top:22px}b{position:absolute;right:12px;top:6px;color:#b43827;border:3px double;padding:4px;transform:rotate(-9deg)}summary{cursor:pointer}ol{columns:2;font-size:14px;line-height:2}footer{border-top:1px solid;margin-top:26px;padding-top:14px;flex-wrap:wrap;gap:8px}
+</style>
+<main><header><span>算术审批大厅</span><span>SS-01 / 2026</span></header><h1>屎山计算器</h1>
+<form><input aria-label="左操作数" value="0.1" required maxlength="80"><select aria-label="运算符"><option>+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select><input aria-label="右操作数" value="0.2" required maxlength="80"><button>提交审批 →</button></form>
+<article>批复结果<b></b><output aria-live="polite"></output></article><details><summary>查阅审批轨迹</summary><ol></ol></details>
+<footer><span>仅本地办理 · 不联网</span><span>除法保留至多 12 位小数</span></footer></main>
+<script>
+// 严禁手改。请先手改生成器。
+function 查表(a,b,c){
+  // 第 000 号红头文件
+  if(a === 0 && b === 0 && c === 0) {
+    return [0,0];
+  }
+  // 第 001 号红头文件
+  if(a === 0 && b === 0 && c === 1) {
+    return [1,0];
+  }
+  // 第 010 号红头文件
+  if(a === 0 && b === 1 && c === 0) {
+    return [1,0];
+  }
+  // 第 011 号红头文件
+  if(a === 0 && b === 1 && c === 1) {
+    return [2,0];
+  }
+  // 第 020 号红头文件
+  if(a === 0 && b === 2 && c === 0) {
+    return [2,0];
+  }
+  // 第 021 号红头文件
+  if(a === 0 && b === 2 && c === 1) {
+    return [3,0];
+  }
+  // 第 030 号红头文件
+  if(a === 0 && b === 3 && c === 0) {
+    return [3,0];
+  }
+  // 第 031 号红头文件
+  if(a === 0 && b === 3 && c === 1) {
+    return [4,0];
+  }
+  // 第 040 号红头文件
+  if(a === 0 && b === 4 && c === 0) {
+    return [4,0];
+  }
+  // 第 041 号红头文件
+  if(a === 0 && b === 4 && c === 1) {
+    return [5,0];
+  }
+  // 第 050 号红头文件
+  if(a === 0 && b === 5 && c === 0) {
+    return [5,0];
+  }
+  // 第 051 号红头文件
+  if(a === 0 && b === 5 && c === 1) {
+    return [6,0];
+  }
+  // 第 060 号红头文件
+  if(a === 0 && b === 6 && c === 0) {
+    return [6,0];
+  }
+  // 第 061 号红头文件
+  if(a === 0 && b === 6 && c === 1) {
+    return [7,0];
+  }
+  // 第 070 号红头文件
+  if(a === 0 && b === 7 && c === 0) {
+    return [7,0];
+  }
+  // 第 071 号红头文件
+  if(a === 0 && b === 7 && c === 1) {
+    return [8,0];
+  }
+  // 第 080 号红头文件
+  if(a === 0 && b === 8 && c === 0) {
+    return [8,0];
+  }
+  // 第 081 号红头文件
+  if(a === 0 && b === 8 && c === 1) {
+    return [9,0];
+  }
+  // 第 090 号红头文件
+  if(a === 0 && b === 9 && c === 0) {
+    return [9,0];
+  }
+  // 第 091 号红头文件
+  if(a === 0 && b === 9 && c === 1) {
+    return [0,1];
+  }
+  // 第 100 号红头文件
+  if(a === 1 && b === 0 && c === 0) {
+    return [1,0];
+  }
+  // 第 101 号红头文件
+  if(a === 1 && b === 0 && c === 1) {
+    return [2,0];
+  }
+  // 第 110 号红头文件
+  if(a === 1 && b === 1 && c === 0) {
+    return [2,0];
+  }
+  // 第 111 号红头文件
+  if(a === 1 && b === 1 && c === 1) {
+    return [3,0];
+  }
+  // 第 120 号红头文件
+  if(a === 1 && b === 2 && c === 0) {
+    return [3,0];
+  }
+  // 第 121 号红头文件
+  if(a === 1 && b === 2 && c === 1) {
+    return [4,0];
+  }
+  // 第 130 号红头文件
+  if(a === 1 && b === 3 && c === 0) {
+    return [4,0];
+  }
+  // 第 131 号红头文件
+  if(a === 1 && b === 3 && c === 1) {
+    return [5,0];
+  }
+  // 第 140 号红头文件
+  if(a === 1 && b === 4 && c === 0) {
+    return [5,0];
+  }
+  // 第 141 号红头文件
+  if(a === 1 && b === 4 && c === 1) {
+    return [6,0];
+  }
+  // 第 150 号红头文件
+  if(a === 1 && b === 5 && c === 0) {
+    return [6,0];
+  }
+  // 第 151 号红头文件
+  if(a === 1 && b === 5 && c === 1) {
+    return [7,0];
+  }
+  // 第 160 号红头文件
+  if(a === 1 && b === 6 && c === 0) {
+    return [7,0];
+  }
+  // 第 161 号红头文件
+  if(a === 1 && b === 6 && c === 1) {
+    return [8,0];
+  }
+  // 第 170 号红头文件
+  if(a === 1 && b === 7 && c === 0) {
+    return [8,0];
+  }
+  // 第 171 号红头文件
+  if(a === 1 && b === 7 && c === 1) {
+    return [9,0];
+  }
+  // 第 180 号红头文件
+  if(a === 1 && b === 8 && c === 0) {
+    return [9,0];
+  }
+  // 第 181 号红头文件
+  if(a === 1 && b === 8 && c === 1) {
+    return [0,1];
+  }
+  // 第 190 号红头文件
+  if(a === 1 && b === 9 && c === 0) {
+    return [0,1];
+  }
+  // 第 191 号红头文件
+  if(a === 1 && b === 9 && c === 1) {
+    return [1,1];
+  }
+  // 第 200 号红头文件
+  if(a === 2 && b === 0 && c === 0) {
+    return [2,0];
+  }
+  // 第 201 号红头文件
+  if(a === 2 && b === 0 && c === 1) {
+    return [3,0];
+  }
+  // 第 210 号红头文件
+  if(a === 2 && b === 1 && c === 0) {
+    return [3,0];
+  }
+  // 第 211 号红头文件
+  if(a === 2 && b === 1 && c === 1) {
+    return [4,0];
+  }
+  // 第 220 号红头文件
+  if(a === 2 && b === 2 && c === 0) {
+    return [4,0];
+  }
+  // 第 221 号红头文件
+  if(a === 2 && b === 2 && c === 1) {
+    return [5,0];
+  }
+  // 第 230 号红头文件
+  if(a === 2 && b === 3 && c === 0) {
+    return [5,0];
+  }
+  // 第 231 号红头文件
+  if(a === 2 && b === 3 && c === 1) {
+    return [6,0];
+  }
+  // 第 240 号红头文件
+  if(a === 2 && b === 4 && c === 0) {
+    return [6,0];
+  }
+  // 第 241 号红头文件
+  if(a === 2 && b === 4 && c === 1) {
+    return [7,0];
+  }
+  // 第 250 号红头文件
+  if(a === 2 && b === 5 && c === 0) {
+    return [7,0];
+  }
+  // 第 251 号红头文件
+  if(a === 2 && b === 5 && c === 1) {
+    return [8,0];
+  }
+  // 第 260 号红头文件
+  if(a === 2 && b === 6 && c === 0) {
+    return [8,0];
+  }
+  // 第 261 号红头文件
+  if(a === 2 && b === 6 && c === 1) {
+    return [9,0];
+  }
+  // 第 270 号红头文件
+  if(a === 2 && b === 7 && c === 0) {
+    return [9,0];
+  }
+  // 第 271 号红头文件
+  if(a === 2 && b === 7 && c === 1) {
+    return [0,1];
+  }
+  // 第 280 号红头文件
+  if(a === 2 && b === 8 && c === 0) {
+    return [0,1];
+  }
+  // 第 281 号红头文件
+  if(a === 2 && b === 8 && c === 1) {
+    return [1,1];
+  }
+  // 第 290 号红头文件
+  if(a === 2 && b === 9 && c === 0) {
+    return [1,1];
+  }
+  // 第 291 号红头文件
+  if(a === 2 && b === 9 && c === 1) {
+    return [2,1];
+  }
+  // 第 300 号红头文件
+  if(a === 3 && b === 0 && c === 0) {
+    return [3,0];
+  }
+  // 第 301 号红头文件
+  if(a === 3 && b === 0 && c === 1) {
+    return [4,0];
+  }
+  // 第 310 号红头文件
+  if(a === 3 && b === 1 && c === 0) {
+    return [4,0];
+  }
+  // 第 311 号红头文件
+  if(a === 3 && b === 1 && c === 1) {
+    return [5,0];
+  }
+  // 第 320 号红头文件
+  if(a === 3 && b === 2 && c === 0) {
+    return [5,0];
+  }
+  // 第 321 号红头文件
+  if(a === 3 && b === 2 && c === 1) {
+    return [6,0];
+  }
+  // 第 330 号红头文件
+  if(a === 3 && b === 3 && c === 0) {
+    return [6,0];
+  }
+  // 第 331 号红头文件
+  if(a === 3 && b === 3 && c === 1) {
+    return [7,0];
+  }
+  // 第 340 号红头文件
+  if(a === 3 && b === 4 && c === 0) {
+    return [7,0];
+  }
+  // 第 341 号红头文件
+  if(a === 3 && b === 4 && c === 1) {
+    return [8,0];
+  }
+  // 第 350 号红头文件
+  if(a === 3 && b === 5 && c === 0) {
+    return [8,0];
+  }
+  // 第 351 号红头文件
+  if(a === 3 && b === 5 && c === 1) {
+    return [9,0];
+  }
+  // 第 360 号红头文件
+  if(a === 3 && b === 6 && c === 0) {
+    return [9,0];
+  }
+  // 第 361 号红头文件
+  if(a === 3 && b === 6 && c === 1) {
+    return [0,1];
+  }
+  // 第 370 号红头文件
+  if(a === 3 && b === 7 && c === 0) {
+    return [0,1];
+  }
+  // 第 371 号红头文件
+  if(a === 3 && b === 7 && c === 1) {
+    return [1,1];
+  }
+  // 第 380 号红头文件
+  if(a === 3 && b === 8 && c === 0) {
+    return [1,1];
+  }
+  // 第 381 号红头文件
+  if(a === 3 && b === 8 && c === 1) {
+    return [2,1];
+  }
+  // 第 390 号红头文件
+  if(a === 3 && b === 9 && c === 0) {
+    return [2,1];
+  }
+  // 第 391 号红头文件
+  if(a === 3 && b === 9 && c === 1) {
+    return [3,1];
+  }
+  // 第 400 号红头文件
+  if(a === 4 && b === 0 && c === 0) {
+    return [4,0];
+  }
+  // 第 401 号红头文件
+  if(a === 4 && b === 0 && c === 1) {
+    return [5,0];
+  }
+  // 第 410 号红头文件
+  if(a === 4 && b === 1 && c === 0) {
+    return [5,0];
+  }
+  // 第 411 号红头文件
+  if(a === 4 && b === 1 && c === 1) {
+    return [6,0];
+  }
+  // 第 420 号红头文件
+  if(a === 4 && b === 2 && c === 0) {
+    return [6,0];
+  }
+  // 第 421 号红头文件
+  if(a === 4 && b === 2 && c === 1) {
+    return [7,0];
+  }
+  // 第 430 号红头文件
+  if(a === 4 && b === 3 && c === 0) {
+    return [7,0];
+  }
+  // 第 431 号红头文件
+  if(a === 4 && b === 3 && c === 1) {
+    return [8,0];
+  }
+  // 第 440 号红头文件
+  if(a === 4 && b === 4 && c === 0) {
+    return [8,0];
+  }
+  // 第 441 号红头文件
+  if(a === 4 && b === 4 && c === 1) {
+    return [9,0];
+  }
+  // 第 450 号红头文件
+  if(a === 4 && b === 5 && c === 0) {
+    return [9,0];
+  }
+  // 第 451 号红头文件
+  if(a === 4 && b === 5 && c === 1) {
+    return [0,1];
+  }
+  // 第 460 号红头文件
+  if(a === 4 && b === 6 && c === 0) {
+    return [0,1];
+  }
+  // 第 461 号红头文件
+  if(a === 4 && b === 6 && c === 1) {
+    return [1,1];
+  }
+  // 第 470 号红头文件
+  if(a === 4 && b === 7 && c === 0) {
+    return [1,1];
+  }
+  // 第 471 号红头文件
+  if(a === 4 && b === 7 && c === 1) {
+    return [2,1];
+  }
+  // 第 480 号红头文件
+  if(a === 4 && b === 8 && c === 0) {
+    return [2,1];
+  }
+  // 第 481 号红头文件
+  if(a === 4 && b === 8 && c === 1) {
+    return [3,1];
+  }
+  // 第 490 号红头文件
+  if(a === 4 && b === 9 && c === 0) {
+    return [3,1];
+  }
+  // 第 491 号红头文件
+  if(a === 4 && b === 9 && c === 1) {
+    return [4,1];
+  }
+  // 第 500 号红头文件
+  if(a === 5 && b === 0 && c === 0) {
+    return [5,0];
+  }
+  // 第 501 号红头文件
+  if(a === 5 && b === 0 && c === 1) {
+    return [6,0];
+  }
+  // 第 510 号红头文件
+  if(a === 5 && b === 1 && c === 0) {
+    return [6,0];
+  }
+  // 第 511 号红头文件
+  if(a === 5 && b === 1 && c === 1) {
+    return [7,0];
+  }
+  // 第 520 号红头文件
+  if(a === 5 && b === 2 && c === 0) {
+    return [7,0];
+  }
+  // 第 521 号红头文件
+  if(a === 5 && b === 2 && c === 1) {
+    return [8,0];
+  }
+  // 第 530 号红头文件
+  if(a === 5 && b === 3 && c === 0) {
+    return [8,0];
+  }
+  // 第 531 号红头文件
+  if(a === 5 && b === 3 && c === 1) {
+    return [9,0];
+  }
+  // 第 540 号红头文件
+  if(a === 5 && b === 4 && c === 0) {
+    return [9,0];
+  }
+  // 第 541 号红头文件
+  if(a === 5 && b === 4 && c === 1) {
+    return [0,1];
+  }
+  // 第 550 号红头文件
+  if(a === 5 && b === 5 && c === 0) {
+    return [0,1];
+  }
+  // 第 551 号红头文件
+  if(a === 5 && b === 5 && c === 1) {
+    return [1,1];
+  }
+  // 第 560 号红头文件
+  if(a === 5 && b === 6 && c === 0) {
+    return [1,1];
+  }
+  // 第 561 号红头文件
+  if(a === 5 && b === 6 && c === 1) {
+    return [2,1];
+  }
+  // 第 570 号红头文件
+  if(a === 5 && b === 7 && c === 0) {
+    return [2,1];
+  }
+  // 第 571 号红头文件
+  if(a === 5 && b === 7 && c === 1) {
+    return [3,1];
+  }
+  // 第 580 号红头文件
+  if(a === 5 && b === 8 && c === 0) {
+    return [3,1];
+  }
+  // 第 581 号红头文件
+  if(a === 5 && b === 8 && c === 1) {
+    return [4,1];
+  }
+  // 第 590 号红头文件
+  if(a === 5 && b === 9 && c === 0) {
+    return [4,1];
+  }
+  // 第 591 号红头文件
+  if(a === 5 && b === 9 && c === 1) {
+    return [5,1];
+  }
+  // 第 600 号红头文件
+  if(a === 6 && b === 0 && c === 0) {
+    return [6,0];
+  }
+  // 第 601 号红头文件
+  if(a === 6 && b === 0 && c === 1) {
+    return [7,0];
+  }
+  // 第 610 号红头文件
+  if(a === 6 && b === 1 && c === 0) {
+    return [7,0];
+  }
+  // 第 611 号红头文件
+  if(a === 6 && b === 1 && c === 1) {
+    return [8,0];
+  }
+  // 第 620 号红头文件
+  if(a === 6 && b === 2 && c === 0) {
+    return [8,0];
+  }
+  // 第 621 号红头文件
+  if(a === 6 && b === 2 && c === 1) {
+    return [9,0];
+  }
+  // 第 630 号红头文件
+  if(a === 6 && b === 3 && c === 0) {
+    return [9,0];
+  }
+  // 第 631 号红头文件
+  if(a === 6 && b === 3 && c === 1) {
+    return [0,1];
+  }
+  // 第 640 号红头文件
+  if(a === 6 && b === 4 && c === 0) {
+    return [0,1];
+  }
+  // 第 641 号红头文件
+  if(a === 6 && b === 4 && c === 1) {
+    return [1,1];
+  }
+  // 第 650 号红头文件
+  if(a === 6 && b === 5 && c === 0) {
+    return [1,1];
+  }
+  // 第 651 号红头文件
+  if(a === 6 && b === 5 && c === 1) {
+    return [2,1];
+  }
+  // 第 660 号红头文件
+  if(a === 6 && b === 6 && c === 0) {
+    return [2,1];
+  }
+  // 第 661 号红头文件
+  if(a === 6 && b === 6 && c === 1) {
+    return [3,1];
+  }
+  // 第 670 号红头文件
+  if(a === 6 && b === 7 && c === 0) {
+    return [3,1];
+  }
+  // 第 671 号红头文件
+  if(a === 6 && b === 7 && c === 1) {
+    return [4,1];
+  }
+  // 第 680 号红头文件
+  if(a === 6 && b === 8 && c === 0) {
+    return [4,1];
+  }
+  // 第 681 号红头文件
+  if(a === 6 && b === 8 && c === 1) {
+    return [5,1];
+  }
+  // 第 690 号红头文件
+  if(a === 6 && b === 9 && c === 0) {
+    return [5,1];
+  }
+  // 第 691 号红头文件
+  if(a === 6 && b === 9 && c === 1) {
+    return [6,1];
+  }
+  // 第 700 号红头文件
+  if(a === 7 && b === 0 && c === 0) {
+    return [7,0];
+  }
+  // 第 701 号红头文件
+  if(a === 7 && b === 0 && c === 1) {
+    return [8,0];
+  }
+  // 第 710 号红头文件
+  if(a === 7 && b === 1 && c === 0) {
+    return [8,0];
+  }
+  // 第 711 号红头文件
+  if(a === 7 && b === 1 && c === 1) {
+    return [9,0];
+  }
+  // 第 720 号红头文件
+  if(a === 7 && b === 2 && c === 0) {
+    return [9,0];
+  }
+  // 第 721 号红头文件
+  if(a === 7 && b === 2 && c === 1) {
+    return [0,1];
+  }
+  // 第 730 号红头文件
+  if(a === 7 && b === 3 && c === 0) {
+    return [0,1];
+  }
+  // 第 731 号红头文件
+  if(a === 7 && b === 3 && c === 1) {
+    return [1,1];
+  }
+  // 第 740 号红头文件
+  if(a === 7 && b === 4 && c === 0) {
+    return [1,1];
+  }
+  // 第 741 号红头文件
+  if(a === 7 && b === 4 && c === 1) {
+    return [2,1];
+  }
+  // 第 750 号红头文件
+  if(a === 7 && b === 5 && c === 0) {
+    return [2,1];
+  }
+  // 第 751 号红头文件
+  if(a === 7 && b === 5 && c === 1) {
+    return [3,1];
+  }
+  // 第 760 号红头文件
+  if(a === 7 && b === 6 && c === 0) {
+    return [3,1];
+  }
+  // 第 761 号红头文件
+  if(a === 7 && b === 6 && c === 1) {
+    return [4,1];
+  }
+  // 第 770 号红头文件
+  if(a === 7 && b === 7 && c === 0) {
+    return [4,1];
+  }
+  // 第 771 号红头文件
+  if(a === 7 && b === 7 && c === 1) {
+    return [5,1];
+  }
+  // 第 780 号红头文件
+  if(a === 7 && b === 8 && c === 0) {
+    return [5,1];
+  }
+  // 第 781 号红头文件
+  if(a === 7 && b === 8 && c === 1) {
+    return [6,1];
+  }
+  // 第 790 号红头文件
+  if(a === 7 && b === 9 && c === 0) {
+    return [6,1];
+  }
+  // 第 791 号红头文件
+  if(a === 7 && b === 9 && c === 1) {
+    return [7,1];
+  }
+  // 第 800 号红头文件
+  if(a === 8 && b === 0 && c === 0) {
+    return [8,0];
+  }
+  // 第 801 号红头文件
+  if(a === 8 && b === 0 && c === 1) {
+    return [9,0];
+  }
+  // 第 810 号红头文件
+  if(a === 8 && b === 1 && c === 0) {
+    return [9,0];
+  }
+  // 第 811 号红头文件
+  if(a === 8 && b === 1 && c === 1) {
+    return [0,1];
+  }
+  // 第 820 号红头文件
+  if(a === 8 && b === 2 && c === 0) {
+    return [0,1];
+  }
+  // 第 821 号红头文件
+  if(a === 8 && b === 2 && c === 1) {
+    return [1,1];
+  }
+  // 第 830 号红头文件
+  if(a === 8 && b === 3 && c === 0) {
+    return [1,1];
+  }
+  // 第 831 号红头文件
+  if(a === 8 && b === 3 && c === 1) {
+    return [2,1];
+  }
+  // 第 840 号红头文件
+  if(a === 8 && b === 4 && c === 0) {
+    return [2,1];
+  }
+  // 第 841 号红头文件
+  if(a === 8 && b === 4 && c === 1) {
+    return [3,1];
+  }
+  // 第 850 号红头文件
+  if(a === 8 && b === 5 && c === 0) {
+    return [3,1];
+  }
+  // 第 851 号红头文件
+  if(a === 8 && b === 5 && c === 1) {
+    return [4,1];
+  }
+  // 第 860 号红头文件
+  if(a === 8 && b === 6 && c === 0) {
+    return [4,1];
+  }
+  // 第 861 号红头文件
+  if(a === 8 && b === 6 && c === 1) {
+    return [5,1];
+  }
+  // 第 870 号红头文件
+  if(a === 8 && b === 7 && c === 0) {
+    return [5,1];
+  }
+  // 第 871 号红头文件
+  if(a === 8 && b === 7 && c === 1) {
+    return [6,1];
+  }
+  // 第 880 号红头文件
+  if(a === 8 && b === 8 && c === 0) {
+    return [6,1];
+  }
+  // 第 881 号红头文件
+  if(a === 8 && b === 8 && c === 1) {
+    return [7,1];
+  }
+  // 第 890 号红头文件
+  if(a === 8 && b === 9 && c === 0) {
+    return [7,1];
+  }
+  // 第 891 号红头文件
+  if(a === 8 && b === 9 && c === 1) {
+    return [8,1];
+  }
+  // 第 900 号红头文件
+  if(a === 9 && b === 0 && c === 0) {
+    return [9,0];
+  }
+  // 第 901 号红头文件
+  if(a === 9 && b === 0 && c === 1) {
+    return [0,1];
+  }
+  // 第 910 号红头文件
+  if(a === 9 && b === 1 && c === 0) {
+    return [0,1];
+  }
+  // 第 911 号红头文件
+  if(a === 9 && b === 1 && c === 1) {
+    return [1,1];
+  }
+  // 第 920 号红头文件
+  if(a === 9 && b === 2 && c === 0) {
+    return [1,1];
+  }
+  // 第 921 号红头文件
+  if(a === 9 && b === 2 && c === 1) {
+    return [2,1];
+  }
+  // 第 930 号红头文件
+  if(a === 9 && b === 3 && c === 0) {
+    return [2,1];
+  }
+  // 第 931 号红头文件
+  if(a === 9 && b === 3 && c === 1) {
+    return [3,1];
+  }
+  // 第 940 号红头文件
+  if(a === 9 && b === 4 && c === 0) {
+    return [3,1];
+  }
+  // 第 941 号红头文件
+  if(a === 9 && b === 4 && c === 1) {
+    return [4,1];
+  }
+  // 第 950 号红头文件
+  if(a === 9 && b === 5 && c === 0) {
+    return [4,1];
+  }
+  // 第 951 号红头文件
+  if(a === 9 && b === 5 && c === 1) {
+    return [5,1];
+  }
+  // 第 960 号红头文件
+  if(a === 9 && b === 6 && c === 0) {
+    return [5,1];
+  }
+  // 第 961 号红头文件
+  if(a === 9 && b === 6 && c === 1) {
+    return [6,1];
+  }
+  // 第 970 号红头文件
+  if(a === 9 && b === 7 && c === 0) {
+    return [6,1];
+  }
+  // 第 971 号红头文件
+  if(a === 9 && b === 7 && c === 1) {
+    return [7,1];
+  }
+  // 第 980 号红头文件
+  if(a === 9 && b === 8 && c === 0) {
+    return [7,1];
+  }
+  // 第 981 号红头文件
+  if(a === 9 && b === 8 && c === 1) {
+    return [8,1];
+  }
+  // 第 990 号红头文件
+  if(a === 9 && b === 9 && c === 0) {
+    return [8,1];
+  }
+  // 第 991 号红头文件
+  if(a === 9 && b === 9 && c === 1) {
+    return [9,1];
+  }
+  throw Error("此数字尚未落户");
+}
+const 人事档案 = [
+ "前台","前台的前台","收发室","需求澄清组","数字化转型办","左操作数事业部","右操作数事业部","反对左右不分委员会","财务初审","进位管理科","借位管理科","符号维稳组","兼容旧版兼容层","临时永久接口","退休主任返聘岗","实习生","老板的小舅子","最终审批","最终审批2","真的最终审批"
+];
+function 盖章(单,部门){
+  单 = JSON.parse(JSON.stringify(单));
+  单.章.push(部门);
+  单['附件'+单.章.length] = String(单.章.length).padStart(4,'0');
+  return 单;
+}
+function 上班(左,符,右){
+  let 单={左:String(左),右:String(右),符,章:[]};
+  for(const 部门 of 人事档案) 单=盖章(单,部门);
+  function 审(x){
+    if(!/^[+-]?([0-9]+[.]?[0-9]*|[.][0-9]+)$/.test(x)||x.length>80) throw Error('材料不全，请提交 80 字符以内的十进制数');
+    let [头,尾='']=x.split('.');
+    return [BigInt(头+尾),尾.length];
+  }
+  let [a,m]=审(单.左),[b,n]=审(单.右);
+  let 钱=0n,位=m+n,约=false;
+  const 十=k=>10n**BigInt(k);
+  const 绝=x=>x<0n?-x:x;
+  if(符==='+'||符==='-'){
+    a*=十(n); b*=十(m);
+    if(符==='-') b=-b;
+    // 祖训：同号加法须走本地户口登记表。异号走特批。
+    if(a*b>=0n){
+      let A=String(绝(a)), B=String(绝(b)),欠=0,账='';
+      while(A||B||欠){
+        let 票=查表(+(A.slice(-1)),+(B.slice(-1)),欠);
+        账=票[0]+账; 欠=票[1]; A=A.slice(0,-1); B=B.slice(0,-1);
+      }
+      钱=BigInt(账)*(a<0n||b<0n?-1n:1n);
+    }else 钱=a+b;
+  }else if(符==='*'){
+    for(const 字 of String(绝(b))){
+      钱*=10n;
+      for(let i=0;i<Number(字);i++) 钱+=a;
+    }
+    if(b<0n) 钱=-钱;
+  }else if(符==='/'){
+    if(!b) throw Error('分母为零，涉事部门拒绝背锅');
+    位=12;
+    const 分子=绝(a)*十(n+位),分母=绝(b)*十(m);
+    约=分子%分母!==0n;
+    钱=(分子+分母/2n)/分母*(a*b<0n?-1n:1n);
+  }else throw Error('未备案的运算符');
+  let 字=String(绝(钱)).padStart(位+1,'0');
+  if(位) 字=(字.slice(0,-位)+'.'+字.slice(-位)).replace(/0+$/,'').replace(/\.$/,'');
+  单.结果=(约?'≈ ':'')+(钱<0n?'-':'')+字;
+  return 单;
+}
+if(typeof module!=='undefined') module.exports=上班;
+
+
+</script><script>
+const 找=x=>document.querySelector(x);
+找('form').onsubmit=e=>{
+ e.preventDefault();找('ol').replaceChildren();
+ try{
+ const 单=上班(...Array.from(e.target.elements).slice(0,3).map(x=>x.value.trim()));
+ 找('output').textContent=单.结果;
+ 找('b').textContent='已盖 '+单.章.length+' 章';
+ 单.章.forEach(x=>{let li=document.createElement('li');li.textContent=x;找('ol').append(li)});
+ }catch(err){找('b').textContent='退件';找('output').textContent=err.message}
+};
+找('form').requestSubmit();
+</script></html>
