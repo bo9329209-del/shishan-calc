@@ -1,0 +1,22 @@
+name: Publish calculator v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v1.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Package the verified source snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REV: 6cd23faf38332cecaa7239f574f5baf27f77dc6a
+        run: |
+          set -eu
+          gh api "repos/$GITHUB_REPOSITORY/zipball/$REV" > shishan-calc-1.0.0.zip
+          unzip -tq shishan-calc-1.0.0.zip
+          gh release create v1.0.0 shishan-calc-1.0.0.zip --repo "$GITHUB_REPOSITORY" --target "$REV" --title "屎山计算器 v1.0.0" --notes "解压后双击 index.html，体验 20 个部门审批一道算术题。"
