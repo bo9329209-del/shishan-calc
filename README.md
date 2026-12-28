@@ -4,7 +4,7 @@
 
 > 为了算清 0.1 + 0.2，我们成立了 20 个部门。
 
-[下载源码 ZIP](https://github.com/bo9329209-del/shishan-calc/archive/refs/heads/main.zip)，解压后找到 **index.html**，用现代浏览器打开。无需安装、联网或注册。点「查阅审批轨迹」检查哪个部门又在摸鱼。
+[下载屎山计算器 v1.0.0（ZIP）](https://github.com/bo9329209-del/shishan-calc/releases/download/v1.0.0/shishan-calc-1.0.0.zip)，解压后找到 **index.html**，用现代浏览器打开。无需安装、联网或注册。点「查阅审批轨迹」检查哪个部门又在摸鱼。
 
 ## 技术债务交接
 
