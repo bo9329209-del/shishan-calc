@@ -1,0 +1,12 @@
+{
+  "name": "shishan-calc",
+  "version": "1.1.0",
+  "private": true,
+  "description": "为了算清 0.1 + 0.2，我们成立了 20 个部门。",
+  "scripts": {
+    "dev": "node dev-server.cjs",
+    "build": "python build.py",
+    "test": "python build.py && node test.js"
+  },
+  "license": "MIT"
+}
